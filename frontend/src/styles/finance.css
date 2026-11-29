@@ -1,0 +1,711 @@
+/* =========================================
+   KIRANAVOICE AI — FINANCIAL MANAGEMENT
+========================================= */
+
+.kv-fin-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.kv-fin-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-white);
+  box-shadow: var(--shadow-xs);
+}
+
+.kv-fin-panel h2,
+.kv-fin-modal h2 {
+  margin: 0;
+  color: var(--color-carbon);
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.kv-fin-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.kv-fin-panel-header p,
+.kv-fin-muted {
+  margin-top: 5px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   SUMMARY CARDS
+========================================= */
+
+.kv-fin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.kv-fin-khata-stats {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 18px;
+}
+
+.kv-fin-stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 15px;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-white);
+  color: var(--color-carbon);
+  box-shadow: var(--shadow-xs);
+}
+
+.kv-fin-stat span {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.kv-fin-stat > strong {
+  font-family: var(--font-heading);
+  font-size: clamp(23px, 2vw, 32px);
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.kv-fin-stat small {
+  color: var(--color-text-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.kv-fin-stat--primary {
+  border-color: var(--color-citron);
+  background: var(--color-citron);
+}
+
+.kv-fin-stat--primary span,
+.kv-fin-stat--primary small {
+  color: var(--color-carbon-soft);
+}
+
+.kv-fin-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  padding: 25px;
+  border-radius: var(--radius-card);
+  background: var(--color-carbon);
+  color: var(--color-white);
+}
+
+.kv-fin-hero .kv-fin-info-line {
+  color: #d3d9d0;
+}
+
+.kv-fin-hero svg {
+  color: var(--color-citron);
+}
+
+.kv-fin-hero > strong {
+  color: var(--color-citron);
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.kv-fin-hero p {
+  color: #b8c0b5;
+  font-size: 12px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.kv-fin-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-button);
+  background: var(--color-citron);
+  color: var(--color-carbon);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition-normal);
+}
+
+.kv-fin-button:hover:not(:disabled) {
+  background: var(--color-citron-hover);
+}
+
+.kv-fin-button--secondary {
+  border-color: var(--color-border);
+  background: var(--color-white);
+}
+
+.kv-fin-button--secondary:hover:not(:disabled) {
+  background: var(--color-background);
+}
+
+.kv-fin-button:disabled,
+.kv-fin-icon:disabled,
+.kv-fin-link:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.kv-fin-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: var(--color-white);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.kv-fin-icon:hover:not(:disabled) {
+  background: var(--color-citron-mist);
+  color: var(--color-carbon);
+}
+
+.kv-fin-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-success);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.kv-fin-link:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.kv-fin-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* =========================================
+   FILTERS AND FORM ELEMENTS
+========================================= */
+
+.kv-fin-toolbar {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.kv-fin-search {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 10px;
+  min-width: 220px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  background: var(--color-white);
+  color: var(--color-text-muted);
+}
+
+.kv-fin-search:focus-within {
+  border-color: var(--color-focus);
+  box-shadow: var(--shadow-focus);
+}
+
+.kv-fin-search input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: 13px;
+}
+
+.kv-fin-search input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.kv-fin-toolbar > select,
+.kv-fin-field input,
+.kv-fin-field select,
+.kv-fin-field textarea {
+  min-width: 0;
+  min-height: 44px;
+  padding: 11px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  background: var(--color-white);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+
+.kv-fin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.kv-fin-field input,
+.kv-fin-field select,
+.kv-fin-field textarea {
+  width: 100%;
+}
+
+.kv-fin-field textarea {
+  resize: vertical;
+}
+
+.kv-fin-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.kv-fin-check input {
+  accent-color: var(--color-carbon);
+}
+
+.kv-fin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* =========================================
+   TABLES
+========================================= */
+
+.kv-fin-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.kv-fin-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.kv-fin-table th {
+  padding: 14px 12px;
+  background: var(--color-background);
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.kv-fin-table td {
+  padding: 15px 12px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.kv-fin-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.kv-fin-table tbody tr:hover {
+  background: var(--color-background);
+}
+
+.kv-fin-table .kv-fin-actions {
+  flex-wrap: nowrap;
+}
+
+.kv-fin-positive {
+  color: var(--color-success) !important;
+}
+
+.kv-fin-negative {
+  color: var(--color-error) !important;
+}
+
+.kv-fin-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 6px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.kv-fin-badge--warning {
+  background: var(--color-warning-light);
+  color: var(--color-warning);
+}
+
+.kv-fin-badge--danger {
+  background: var(--color-error-light);
+  color: var(--color-error);
+}
+
+.kv-fin-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+/* =========================================
+   CUSTOMER LEDGER
+========================================= */
+
+.kv-fin-customer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kv-fin-avatar {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--color-citron-mist);
+  color: var(--color-carbon);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.kv-fin-avatar--large {
+  width: 75px;
+  height: 75px;
+  border-radius: 20px;
+  font-family: var(--font-heading);
+  font-size: 27px;
+}
+
+.kv-fin-profile {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.kv-fin-profile-info {
+  flex: 1;
+  min-width: 160px;
+}
+
+.kv-fin-profile-info h2 {
+  font-size: 25px;
+}
+
+.kv-fin-profile-info p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 7px 0;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.kv-fin-ledger-description {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kv-fin-entry-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 9px;
+}
+
+.kv-fin-entry-icon--debit {
+  background: var(--color-error-light);
+  color: var(--color-error);
+}
+
+.kv-fin-entry-icon--credit {
+  background: var(--color-success-light);
+  color: var(--color-success);
+}
+
+.kv-fin-info-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.kv-fin-info-line strong {
+  color: var(--color-carbon);
+  text-align: right;
+}
+
+/* =========================================
+   PAYMENT MODAL
+========================================= */
+
+.kv-fin-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(28, 33, 29, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.kv-fin-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 470px;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  padding: 25px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-modal);
+  background: var(--color-white);
+  box-shadow: var(--shadow-xl);
+  animation: kv-slide-up 0.2s ease;
+}
+
+.kv-fin-modal-icon {
+  display: grid;
+  place-items: center;
+  width: 49px;
+  height: 49px;
+  border-radius: 13px;
+  background: var(--color-citron);
+  color: var(--color-carbon);
+}
+
+.kv-fin-balance-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 12px;
+  background: var(--color-carbon);
+  color: var(--color-white);
+}
+
+.kv-fin-balance-box span {
+  color: #c4cbc0;
+  font-size: 12px;
+}
+
+.kv-fin-balance-box strong {
+  color: var(--color-citron);
+  font-family: var(--font-heading);
+  font-size: 29px;
+  font-weight: 500;
+}
+
+.kv-fin-modal .kv-fin-actions {
+  justify-content: flex-end;
+}
+
+/* =========================================
+   EMPTY, ERROR AND LOADING STATES
+========================================= */
+
+.kv-fin-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 230px;
+  padding: 30px 18px;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.kv-fin-empty h3 {
+  color: var(--color-carbon);
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.kv-fin-empty p {
+  max-width: 420px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.kv-fin-error {
+  padding: 13px;
+  border: 1px solid var(--color-error-border);
+  border-radius: 10px;
+  background: var(--color-error-light);
+  color: var(--color-error);
+  font-size: 13px;
+}
+
+.kv-fin-spin {
+  animation: kv-spin 0.9s linear infinite;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1200px) {
+  .kv-fin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kv-fin-khata-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kv-fin-hero {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .kv-fin-page {
+    gap: 18px;
+  }
+
+  .kv-fin-panel,
+  .kv-fin-stat {
+    padding: 17px;
+  }
+
+  .kv-fin-stats,
+  .kv-fin-khata-stats {
+    gap: 12px;
+  }
+
+  .kv-fin-toolbar {
+    align-items: stretch;
+  }
+
+  .kv-fin-search {
+    flex-basis: 100%;
+  }
+
+  .kv-fin-toolbar > .kv-fin-field,
+  .kv-fin-toolbar > select {
+    flex: 1;
+  }
+
+  .kv-fin-profile .kv-fin-actions {
+    width: 100%;
+  }
+
+  .kv-fin-profile .kv-fin-actions button {
+    flex: 1;
+  }
+
+  .kv-fin-modal {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .kv-fin-stat {
+    padding: 14px;
+  }
+
+  .kv-fin-stat > strong {
+    font-size: 22px;
+  }
+
+  .kv-fin-stat span {
+    font-size: 12px;
+  }
+
+  .kv-fin-toolbar > select,
+  .kv-fin-toolbar > .kv-fin-field {
+    flex-basis: 100%;
+  }
+
+  .kv-fin-panel-header {
+    flex-wrap: wrap;
+  }
+
+  .kv-fin-pagination {
+    flex-wrap: wrap;
+  }
+
+  .kv-fin-overlay {
+    padding: 12px;
+  }
+
+  .kv-fin-modal {
+    max-height: calc(100dvh - 24px);
+  }
+}

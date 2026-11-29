@@ -1,0 +1,409 @@
+@import "./catalog.css";
+
+/* =========================================
+   KIRANAVOICE AI — CUSTOMER MANAGEMENT
+========================================= */
+
+.kv-customers-page {
+  min-width: 0;
+}
+
+.kv-customers-table {
+  min-width: 1080px;
+}
+
+/* =========================================
+   CUSTOMER IDENTITY
+========================================= */
+
+.kv-customer-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 180px;
+  max-width: 250px;
+}
+
+.kv-customer-avatar {
+  display: grid;
+  place-items: center;
+
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+
+  background: var(--color-citron-mist);
+  color: var(--color-carbon);
+
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.kv-customer-avatar--large {
+  width: 75px;
+  height: 75px;
+
+  border-color: transparent;
+
+  background: var(--color-citron);
+
+  font-size: 28px;
+}
+
+.kv-customer-link {
+  display: inline-block;
+
+  max-width: 100%;
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+  color: var(--color-carbon);
+
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+
+  overflow-wrap: anywhere;
+
+  cursor: pointer;
+}
+
+.kv-customer-link:hover {
+  color: var(--color-success);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* =========================================
+   MOBILE NUMBER FIELD
+========================================= */
+
+.kv-customer-phone {
+  display: flex;
+  align-items: center;
+
+  min-height: 44px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+
+  background: var(--color-white);
+}
+
+.kv-customer-phone > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  align-self: stretch;
+
+  padding: 0 12px;
+
+  border-right: 1px solid var(--color-border);
+
+  background: var(--color-background);
+  color: var(--color-text-secondary);
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.kv-customer-phone input {
+  flex: 1;
+  min-width: 0;
+
+  border: none;
+  border-radius: 0;
+
+  outline: none;
+}
+
+.kv-customer-phone input:focus {
+  box-shadow: none;
+}
+
+.kv-customer-phone input:focus-visible {
+  outline: none;
+}
+
+.kv-customer-phone:focus-within {
+  border-color: var(--color-focus);
+  box-shadow: var(--shadow-focus);
+}
+
+/* =========================================
+   CUSTOMER PROFILE
+========================================= */
+
+.kv-customer-details {
+  max-width: 900px;
+}
+
+.kv-customer-profile {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+
+  padding-bottom: 19px;
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+.kv-customer-profile h2 {
+  margin-bottom: 5px;
+
+  color: var(--color-carbon);
+
+  font-family: var(--font-heading);
+  font-size: 27px;
+  font-weight: 500;
+
+  overflow-wrap: anywhere;
+}
+
+.kv-customer-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+
+  padding: 5px 0;
+}
+
+.kv-customer-contact-grid > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+
+  min-width: 0;
+
+  color: var(--color-text-secondary);
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.kv-customer-contact-grid svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  color: var(--color-text-muted);
+}
+
+.kv-customer-contact-grid span {
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   CUSTOMER FINANCIAL SUMMARY
+========================================= */
+
+.kv-customer-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.kv-customer-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  min-width: 0;
+
+  padding: 18px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 13px;
+
+  background: var(--color-background);
+}
+
+.kv-customer-summary > div:first-child {
+  border-color: transparent;
+
+  background: var(--color-citron-mist);
+}
+
+.kv-customer-summary span {
+  color: var(--color-text-secondary);
+
+  font-size: 12px;
+}
+
+.kv-customer-summary strong {
+  color: var(--color-carbon);
+
+  font-family: var(--font-heading);
+  font-size: 23px;
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+}
+
+.kv-customer-summary strong.text-warning {
+  color: var(--color-warning);
+}
+
+.kv-customer-summary strong.text-success {
+  color: var(--color-success);
+}
+
+/* =========================================
+   CUSTOMER NOTES
+========================================= */
+
+.kv-customer-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  padding: 15px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+
+  background: var(--color-background);
+}
+
+.kv-customer-notes strong {
+  color: var(--color-carbon);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.kv-customer-notes p {
+  color: var(--color-text-secondary);
+
+  font-size: 13px;
+  line-height: 1.7;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   CUSTOMER TRANSACTION HISTORY
+========================================= */
+
+.kv-customer-history-table {
+  width: 100%;
+  min-width: 650px;
+
+  border-collapse: collapse;
+
+  font-size: 12px;
+  text-align: left;
+}
+
+.kv-customer-history-table th {
+  padding: 13px 11px;
+
+  background: var(--color-background);
+  color: var(--color-text-secondary);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.kv-customer-history-table td {
+  padding: 14px 11px;
+
+  border-bottom: 1px solid var(--color-border);
+
+  color: var(--color-text-primary);
+
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.kv-customer-history-table tbody tr:hover {
+  background: var(--color-background);
+}
+
+.kv-customer-history-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+  .kv-customer-details {
+    max-width: 100%;
+  }
+
+  .kv-customer-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kv-customer-summary > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .kv-customer-summary > div {
+    padding: 14px;
+  }
+
+  .kv-customer-summary strong {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 480px) {
+  .kv-customer-contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .kv-customer-profile {
+    gap: 12px;
+  }
+
+  .kv-customer-profile h2 {
+    font-size: 23px;
+  }
+
+  .kv-customer-avatar--large {
+    width: 60px;
+    height: 60px;
+
+    font-size: 23px;
+  }
+
+  .kv-customer-summary {
+    gap: 10px;
+  }
+
+  .kv-customer-summary strong {
+    font-size: 19px;
+  }
+
+  .kv-customer-details .kv-catalog-modal__footer {
+    flex-wrap: wrap;
+  }
+
+  .kv-customer-details .kv-catalog-modal__footer button {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 340px) {
+  .kv-customer-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

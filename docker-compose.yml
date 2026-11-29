@@ -1,0 +1,155 @@
+name: kiranavoice-ai
+
+services:
+
+  mysql:
+
+    image: mysql:8.4
+
+    restart: unless-stopped
+
+    environment:
+
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-kiranavoice_db}
+
+      MYSQL_USER: ${MYSQL_USER:-kirana_user}
+
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-kirana_local_password}
+
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-kirana_local_root}
+
+      TZ: Asia/Kolkata
+
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+
+    volumes:
+
+      - mysql_data:/var/lib/mysql
+
+    networks:
+
+      - kirana_network
+
+    healthcheck:
+
+      test:
+        - CMD-SHELL
+        - 'mysql -h 127.0.0.1 -u "$$MYSQL_USER" -p"$$MYSQL_PASSWORD" "$$MYSQL_DATABASE" -e "SELECT 1" >/dev/null 2>&1'
+
+      interval: 10s
+
+      timeout: 5s
+
+      retries: 15
+
+      start_period: 40s
+
+  backend:
+
+    build:
+
+      context: ./backend
+
+      dockerfile: Dockerfile
+
+    restart: unless-stopped
+
+    depends_on:
+
+      mysql:
+
+        condition: service_healthy
+
+    environment:
+
+      SERVER_PORT: 8080
+
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/${MYSQL_DATABASE:-kiranavoice_db}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata&characterEncoding=UTF-8
+
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER:-kirana_user}
+
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:-kirana_local_password}
+
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+
+      SPRING_JPA_SHOW_SQL: "false"
+
+      SPRING_JPA_OPEN_IN_VIEW: "false"
+
+      SPRING_DEVTOOLS_RESTART_ENABLED: "false"
+
+      JWT_SECRET: ${JWT_SECRET:-}
+
+      JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-86400000}
+
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000,http://localhost:5173}
+
+      TZ: Asia/Kolkata
+
+    expose:
+
+      - "8080"
+
+    networks:
+
+      - kirana_network
+
+  frontend:
+
+    build:
+
+      context: ./frontend
+
+      dockerfile: Dockerfile
+
+      args:
+
+        VITE_APP_NAME: "KiranaVoice AI"
+
+        VITE_API_BASE_URL: /api
+
+        VITE_DEFAULT_LANGUAGE: ENGLISH
+
+        VITE_CURRENCY: INR
+
+        VITE_VOICE_ENABLED: "true"
+
+    restart: unless-stopped
+
+    depends_on:
+
+      - backend
+
+    ports:
+
+      - "127.0.0.1:${FRONTEND_PORT:-3000}:80"
+
+    networks:
+
+      - kirana_network
+
+    healthcheck:
+
+      test:
+        - CMD-SHELL
+        - wget -q --spider http://127.0.0.1/health || exit 1
+
+      interval: 15s
+
+      timeout: 5s
+
+      retries: 5
+
+volumes:
+
+  mysql_data:
+
+    driver: local
+
+networks:
+
+  kirana_network:
+
+    driver: bridge

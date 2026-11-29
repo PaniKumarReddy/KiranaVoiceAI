@@ -1,0 +1,47 @@
+@import "@fontsource-variable/lora";
+@import "@fontsource-variable/inter";
+
+@import "@fontsource-variable/noto-sans-devanagari";
+@import "@fontsource-variable/noto-sans-telugu";
+@import "@fontsource-variable/noto-sans-kannada";
+@import "@fontsource-variable/noto-sans-tamil";
+
+:root {
+  --font-heading:
+    "Lora Variable",
+    "Noto Sans Devanagari Variable",
+    "Noto Sans Telugu Variable",
+    "Noto Sans Kannada Variable",
+    "Noto Sans Tamil Variable",
+    Georgia,
+    serif;
+
+  --font-body:
+    "Inter Variable",
+    "Noto Sans Devanagari Variable",
+    "Noto Sans Telugu Variable",
+    "Noto Sans Kannada Variable",
+    "Noto Sans Tamil Variable",
+    Arial,
+    sans-serif;
+}
+
+:lang(hi) {
+  --font-heading: "Noto Sans Devanagari Variable", sans-serif;
+  --font-body: "Noto Sans Devanagari Variable", sans-serif;
+}
+
+:lang(te) {
+  --font-heading: "Noto Sans Telugu Variable", sans-serif;
+  --font-body: "Noto Sans Telugu Variable", sans-serif;
+}
+
+:lang(kn) {
+  --font-heading: "Noto Sans Kannada Variable", sans-serif;
+  --font-body: "Noto Sans Kannada Variable", sans-serif;
+}
+
+:lang(ta) {
+  --font-heading: "Noto Sans Tamil Variable", sans-serif;
+  --font-body: "Noto Sans Tamil Variable", sans-serif;
+}

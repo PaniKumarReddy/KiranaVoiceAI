@@ -1,0 +1,248 @@
+:root {
+  /* =========================================
+     KIRANAVOICE AI — OFFICIAL BRAND COLOURS
+     Carbon, Citron & Ivory
+     ========================================= */
+
+  --color-carbon: #1c211d;
+  --color-carbon-soft: #30372f;
+  --color-carbon-light: #414940;
+
+  --color-citron: #d4ed9a;
+  --color-citron-hover: #c2df80;
+  --color-citron-active: #b5d36e;
+  --color-citron-mist: #e8ecdd;
+
+  --color-ivory: #f8f7f2;
+  --color-white: #ffffff;
+
+  /* Backgrounds */
+
+  --color-background: var(--color-ivory);
+  --color-surface: var(--color-white);
+  --color-surface-muted: #f0f1eb;
+  --color-surface-hover: #f3f4ef;
+  --color-surface-selected: var(--color-citron-mist);
+
+  /* Text */
+
+  --color-text-primary: #1c211d;
+  --color-text-secondary: #62695f;
+  --color-text-muted: #6e756a;
+  --color-text-inverse: #ffffff;
+  --color-text-on-accent: #1c211d;
+
+  /* Borders */
+
+  --color-border: #dfe3d9;
+  --color-border-strong: #a0a79b;
+  --color-divider: #e7e9e2;
+
+  /* Interactive colours */
+
+  --color-primary: var(--color-citron);
+  --color-primary-hover: var(--color-citron-hover);
+  --color-primary-active: var(--color-citron-active);
+
+  --color-secondary: var(--color-carbon);
+  --color-secondary-hover: var(--color-carbon-soft);
+
+  --color-focus: #58782b;
+  --color-disabled: #e4e6df;
+  --color-disabled-text: #73796e;
+
+  /* Success */
+
+  --color-success: #18794e;
+  --color-success-light: #e6f5ec;
+  --color-success-border: #b8dfc8;
+
+  /* Warning */
+
+  --color-warning: #a16207;
+  --color-warning-light: #fff5dc;
+  --color-warning-border: #f1d49a;
+
+  /* Error */
+
+  --color-error: #c62828;
+  --color-error-light: #fce8e8;
+  --color-error-border: #efb9b9;
+
+  /* Information */
+
+  --color-info: #245ba7;
+  --color-info-light: #eaf1fc;
+  --color-info-border: #bfd2ee;
+
+  /* Sidebar */
+
+  --sidebar-background: var(--color-carbon);
+  --sidebar-text: #d6dcd3;
+  --sidebar-text-muted: #a3ada1;
+  --sidebar-hover: #30372f;
+  --sidebar-active: var(--color-citron);
+  --sidebar-active-text: var(--color-carbon);
+
+  /* Chart colours */
+
+  --chart-primary: #91ad55;
+  --chart-secondary: #30372f;
+  --chart-tertiary: #8fa58e;
+  --chart-quaternary: #c7a56a;
+  --chart-muted: #c9d1bd;
+  --chart-grid: #e7e9e2;
+
+  /* Typography */
+
+  --font-heading:
+    "Lora",
+    "Noto Sans Devanagari",
+    "Noto Sans Telugu",
+    "Noto Sans Kannada",
+    "Noto Sans Tamil",
+    Georgia,
+    serif;
+
+  --font-body:
+    "Inter",
+    "Noto Sans Devanagari",
+    "Noto Sans Telugu",
+    "Noto Sans Kannada",
+    "Noto Sans Tamil",
+    Arial,
+    sans-serif;
+
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-base: 15px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 22px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 30px;
+  --font-size-4xl: 36px;
+  --font-size-hero: clamp(36px, 5vw, 64px);
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.6;
+  --line-height-relaxed: 1.8;
+
+  /* Spacing system */
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Border radius */
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
+  --radius-full: 9999px;
+
+  --radius-button: 10px;
+  --radius-input: 10px;
+  --radius-card: 16px;
+  --radius-modal: 20px;
+
+  /* Shadows */
+
+  --shadow-xs:
+    0 1px 2px rgba(28, 33, 29, 0.04);
+
+  --shadow-sm:
+    0 2px 8px rgba(28, 33, 29, 0.05);
+
+  --shadow-md:
+    0 6px 20px rgba(28, 33, 29, 0.08);
+
+  --shadow-lg:
+    0 12px 36px rgba(28, 33, 29, 0.12);
+
+  --shadow-xl:
+    0 24px 64px rgba(28, 33, 29, 0.16);
+
+  --shadow-focus:
+    0 0 0 3px rgba(88, 120, 43, 0.22);
+
+  --shadow-voice:
+    0 0 36px rgba(212, 237, 154, 0.25);
+
+  /* Gradients */
+
+  --gradient-brand:
+    linear-gradient(
+      135deg,
+      #1c211d 0%,
+      #30372f 100%
+    );
+
+  --gradient-accent:
+    linear-gradient(
+      135deg,
+      #d4ed9a 0%,
+      #e8ecdd 100%
+    );
+
+  /* Transitions */
+
+  --transition-fast: 150ms ease;
+  --transition-normal: 200ms ease;
+  --transition-slow: 300ms ease;
+
+  /* Layout */
+
+  --sidebar-width: 264px;
+  --sidebar-collapsed-width: 80px;
+  --header-height: 72px;
+  --page-padding: 28px;
+  --content-max-width: 1600px;
+
+  --input-height: 46px;
+  --button-height: 44px;
+
+  /* Layer management */
+
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sidebar: 300;
+  --z-overlay: 400;
+  --z-modal: 500;
+  --z-voice: 600;
+  --z-toast: 700;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --page-padding: 20px;
+    --sidebar-width: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --page-padding: 16px;
+    --header-height: 64px;
+    --font-size-3xl: 26px;
+    --font-size-4xl: 30px;
+  }
+}

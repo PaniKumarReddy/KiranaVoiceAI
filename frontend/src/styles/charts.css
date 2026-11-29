@@ -1,0 +1,130 @@
+/* ==========================================
+   KIRANAVOICE AI - CHART CORRECTIONS
+========================================== */
+
+.kv-dashboard,
+.kv-exp-page,
+.kv-dashboard-overview-grid,
+.kv-dashboard-panel,
+.kv-sales-chart,
+.kv-exp-panel,
+.kv-exp-chart-layout {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Dashboard chart */
+
+.kv-sales-chart__container {
+  display: block;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: 300px;
+  min-height: 300px;
+}
+
+/* Expense chart */
+
+.kv-exp-chart-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+}
+
+.kv-exp-chart {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 260px;
+}
+
+.kv-exp-chart-center {
+  pointer-events: none;
+}
+
+.kv-exp-chart-legend {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Recharts responsive sizing */
+
+.recharts-responsive-container {
+  display: block;
+  width: 100% !important;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.recharts-wrapper {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.recharts-surface {
+  display: block;
+  max-width: 100%;
+}
+
+.recharts-legend-wrapper {
+  max-width: 100%;
+}
+
+.recharts-default-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.recharts-tooltip-wrapper {
+  z-index: 20;
+}
+
+.recharts-cartesian-axis-tick-value {
+  font-size: 11px;
+  fill: #62695f;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1250px) {
+  .kv-dashboard-overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .kv-exp-chart-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .kv-sales-chart__container {
+    height: 260px;
+    min-height: 260px;
+  }
+
+  .kv-exp-chart {
+    height: 260px;
+  }
+
+  .recharts-cartesian-axis-tick-value {
+    font-size: 10px;
+  }
+}
+
+@media print {
+  .recharts-tooltip-wrapper {
+    display: none !important;
+  }
+
+  .kv-sales-chart,
+  .kv-exp-chart-layout {
+    break-inside: avoid;
+  }
+}

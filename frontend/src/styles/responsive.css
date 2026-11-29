@@ -1,0 +1,772 @@
+/* =====================================================
+   KIRANAVOICE AI
+   GLOBAL RESPONSIVE DESIGN AND UI REFINEMENTS
+   Carbon, Citron & Ivory
+===================================================== */
+
+/* =====================================================
+   1. GLOBAL RESPONSIVE FOUNDATION
+===================================================== */
+
+html {
+  width: 100%;
+  min-width: 320px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  margin: 0;
+}
+
+#root {
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+main,
+section,
+article,
+aside,
+header,
+footer,
+form {
+  min-width: 0;
+}
+
+img,
+video,
+canvas {
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+input,
+select,
+textarea,
+button {
+  max-width: 100%;
+  font-family: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+textarea {
+  resize: vertical;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  overflow-wrap: break-word;
+}
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* =====================================================
+   2. PAGE CONTAINERS
+===================================================== */
+
+.kv-catalog-page,
+.kv-billing-page,
+.kv-settings-page {
+  width: 100%;
+  min-width: 0;
+}
+
+.kv-catalog-panel,
+.kv-bill-panel,
+.kv-settings-card {
+  width: 100%;
+  min-width: 0;
+}
+
+.kv-catalog-panel__header,
+.kv-bill-panel-header,
+.kv-settings-card-heading {
+  flex-wrap: wrap;
+}
+
+.kv-catalog-panel__header > div,
+.kv-bill-panel-header > div,
+.kv-settings-card-heading > div {
+  min-width: 0;
+}
+
+/* =====================================================
+   3. BUTTONS AND ACTIONS
+===================================================== */
+
+.kv-catalog-button,
+.kv-bill-button,
+.kv-dashboard-primary-button {
+  min-height: 42px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.kv-catalog-button svg,
+.kv-bill-button svg,
+.kv-dashboard-primary-button svg {
+  flex-shrink: 0;
+}
+
+.kv-catalog-actions,
+.kv-bill-actions,
+.kv-bill-detail-actions,
+.kv-settings-save-actions,
+.kv-settings-form-footer {
+  flex-wrap: wrap;
+}
+
+.kv-catalog-row-actions {
+  flex-wrap: nowrap;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #91ad55;
+  outline-offset: 3px;
+}
+
+/* =====================================================
+   4. TABLE RESPONSIVENESS
+===================================================== */
+
+.kv-catalog-table-wrapper,
+.kv-bill-table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #c5cbbf transparent;
+}
+
+.kv-catalog-table,
+.kv-bill-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.kv-catalog-table th,
+.kv-catalog-table td,
+.kv-bill-table th,
+.kv-bill-table td {
+  vertical-align: middle;
+}
+
+.kv-catalog-table th,
+.kv-bill-table th {
+  white-space: nowrap;
+}
+
+.kv-catalog-table-wrapper::-webkit-scrollbar,
+.kv-bill-table-wrapper::-webkit-scrollbar {
+  height: 7px;
+}
+
+.kv-catalog-table-wrapper::-webkit-scrollbar-thumb,
+.kv-bill-table-wrapper::-webkit-scrollbar-thumb {
+  border-radius: 20px;
+  background: #c5cbbf;
+}
+
+.kv-catalog-product,
+.kv-catalog-product-icon {
+  flex-shrink: 0;
+}
+
+/* =====================================================
+   5. FORM RESPONSIVENESS
+===================================================== */
+
+.kv-catalog-form-grid,
+.kv-bill-form-grid,
+.kv-settings-form-grid {
+  min-width: 0;
+}
+
+.kv-catalog-field,
+.kv-bill-field,
+.kv-settings-field {
+  min-width: 0;
+}
+
+.kv-catalog-field input,
+.kv-catalog-field select,
+.kv-catalog-field textarea,
+.kv-bill-field input,
+.kv-bill-field select,
+.kv-bill-field textarea,
+.kv-settings-field textarea {
+  width: 100%;
+  min-width: 0;
+}
+
+.kv-catalog-field input,
+.kv-catalog-field select,
+.kv-bill-field input,
+.kv-bill-field select {
+  min-height: 42px;
+}
+
+.kv-catalog-search,
+.kv-bill-search {
+  min-width: 0;
+}
+
+.kv-catalog-search input,
+.kv-bill-search input {
+  width: 100%;
+  min-width: 0;
+}
+
+/* =====================================================
+   6. MODAL RESPONSIVENESS
+===================================================== */
+
+.kv-catalog-overlay {
+  position: fixed;
+  inset: 0;
+  padding: 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.kv-catalog-modal {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.kv-catalog-modal__header,
+.kv-catalog-modal__footer {
+  flex-shrink: 0;
+}
+
+.kv-catalog-modal__body {
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.kv-catalog-modal__footer {
+  flex-wrap: wrap;
+}
+
+/* =====================================================
+   7. CHART RESPONSIVENESS
+===================================================== */
+
+.recharts-responsive-container {
+  min-width: 0 !important;
+  max-width: 100%;
+}
+
+.recharts-wrapper {
+  max-width: 100%;
+}
+
+.recharts-surface {
+  max-width: 100%;
+}
+
+.recharts-default-tooltip {
+  max-width: min(280px, 85vw);
+  white-space: normal !important;
+}
+
+.recharts-tooltip-item {
+  overflow-wrap: anywhere;
+}
+
+/* =====================================================
+   8. BILLING AND INVOICE REFINEMENTS
+===================================================== */
+
+.kv-bill-workspace,
+.kv-bill-detail-grid,
+.kv-bill-main,
+.kv-bill-summary,
+.kv-bill-detail-sidebar,
+.kv-bill-invoice {
+  min-width: 0;
+}
+
+.kv-bill-product-list {
+  min-width: 0;
+  overscroll-behavior: contain;
+}
+
+.kv-bill-product {
+  min-width: 0;
+}
+
+.kv-bill-product-price {
+  flex-shrink: 0;
+}
+
+.kv-bill-summary-line {
+  gap: 12px;
+}
+
+.kv-bill-summary-line > span:last-child,
+.kv-bill-grand-total > strong {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.kv-bill-payment-shortcuts {
+  flex-wrap: wrap;
+}
+
+.kv-bill-invoice {
+  overflow-wrap: anywhere;
+}
+
+.kv-bill-transcript {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* =====================================================
+   9. DESKTOP — 1600PX AND ABOVE
+===================================================== */
+
+@media (min-width: 1600px) {
+
+  .kv-catalog-page,
+  .kv-billing-page,
+  .kv-settings-page {
+    max-width: 1800px;
+    margin-inline: auto;
+  }
+
+  .kv-catalog-panel,
+  .kv-bill-panel {
+    min-width: 0;
+  }
+
+}
+
+/* =====================================================
+   10. SMALL DESKTOP AND LARGE TABLET
+===================================================== */
+
+@media (max-width: 1279px) {
+
+  .kv-catalog-stats,
+  .kv-bill-stats {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .kv-catalog-stats--three {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .kv-catalog-toolbar,
+  .kv-bill-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .kv-catalog-form-grid--three {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .kv-bill-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kv-bill-summary {
+    position: static;
+  }
+
+}
+
+/* =====================================================
+   11. TABLET
+===================================================== */
+
+@media (max-width: 1023px) {
+
+  .kv-catalog-page,
+  .kv-billing-page,
+  .kv-settings-page {
+    gap: 20px;
+  }
+
+  .kv-bill-detail-grid,
+  .kv-settings-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kv-bill-detail-sidebar {
+    position: static;
+  }
+
+  .kv-catalog-toolbar,
+  .kv-bill-toolbar {
+    gap: 12px;
+  }
+
+  .kv-catalog-search,
+  .kv-bill-search {
+    flex: 1 1 240px;
+  }
+
+  .kv-settings-language-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+/* =====================================================
+   12. MOBILE
+===================================================== */
+
+@media (max-width: 767px) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .kv-catalog-page,
+  .kv-billing-page,
+  .kv-settings-page {
+    gap: 16px;
+  }
+
+  .kv-catalog-stats,
+  .kv-catalog-stats--three,
+  .kv-bill-stats {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .kv-catalog-toolbar,
+  .kv-bill-toolbar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .kv-catalog-toolbar > *,
+  .kv-bill-toolbar > * {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .kv-catalog-search,
+  .kv-bill-search {
+    flex: 0 1 auto;
+    width: 100%;
+  }
+
+  .kv-catalog-form-grid,
+  .kv-catalog-form-grid--three,
+  .kv-bill-form-grid,
+  .kv-settings-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .kv-catalog-panel__header,
+  .kv-bill-panel-header {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .kv-catalog-actions,
+  .kv-bill-actions,
+  .kv-bill-detail-actions {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .kv-catalog-actions > button,
+  .kv-bill-actions > button,
+  .kv-bill-detail-actions > button {
+    flex: 1 1 auto;
+  }
+
+  .kv-catalog-button,
+  .kv-bill-button,
+  .kv-dashboard-primary-button {
+    min-height: 44px;
+  }
+
+  .kv-catalog-icon,
+  .kv-bill-icon,
+  .kv-dashboard-icon-button,
+  .kv-settings-icon-button {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .kv-catalog-pagination,
+  .kv-bill-pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .kv-catalog-overlay {
+    padding: 12px;
+  }
+
+  .kv-catalog-modal {
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+  }
+
+  .kv-catalog-modal__header,
+  .kv-catalog-modal__body,
+  .kv-catalog-modal__footer {
+    padding: 16px;
+  }
+
+  .kv-catalog-modal__footer > button {
+    flex: 1 1 auto;
+  }
+
+  .kv-settings-profile-grid,
+  .kv-settings-feature-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kv-bill-workspace,
+  .kv-bill-detail-grid {
+    gap: 16px;
+  }
+
+  .kv-bill-summary {
+    width: 100%;
+  }
+
+  .kv-bill-invoice {
+    padding: 18px;
+  }
+
+  .kv-settings-save-bar {
+    align-items: stretch;
+  }
+
+  .kv-settings-save-actions {
+    width: 100%;
+  }
+
+  .kv-settings-save-actions > button {
+    flex: 1 1 auto;
+  }
+
+  /* Prevent automatic zoom on iOS form focus */
+
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+}
+
+/* =====================================================
+   13. SMALL MOBILE
+===================================================== */
+
+@media (max-width: 479px) {
+
+  .kv-catalog-page,
+  .kv-billing-page,
+  .kv-settings-page {
+    gap: 14px;
+  }
+
+  .kv-catalog-stats,
+  .kv-catalog-stats--three,
+  .kv-bill-stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .kv-settings-language-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kv-catalog-panel__header,
+  .kv-bill-panel-header {
+    padding: 15px;
+  }
+
+  .kv-catalog-actions > button,
+  .kv-bill-actions > button,
+  .kv-bill-detail-actions > button {
+    flex-basis: 100%;
+  }
+
+  .kv-settings-hero {
+    padding: 18px;
+    gap: 12px;
+  }
+
+  .kv-settings-hero-content h2 {
+    font-size: 22px;
+  }
+
+  .kv-settings-hero-content p {
+    font-size: 12px;
+  }
+
+  .kv-settings-card {
+    padding: 16px;
+  }
+
+  .kv-settings-hero-status {
+    font-size: 10px;
+  }
+
+  .kv-settings-language-option {
+    padding: 13px;
+  }
+
+  .kv-settings-language-symbol {
+    width: 42px;
+    height: 42px;
+    font-size: 21px;
+  }
+
+  .kv-settings-voice-preview {
+    padding: 18px;
+  }
+
+  .kv-bill-invoice {
+    padding: 14px;
+  }
+
+  .kv-catalog-modal__footer,
+  .kv-settings-form-footer {
+    flex-direction: column;
+  }
+
+  .kv-catalog-modal__footer > button,
+  .kv-settings-form-footer > button {
+    width: 100%;
+  }
+
+}
+
+/* =====================================================
+   14. TOUCH DEVICE IMPROVEMENTS
+===================================================== */
+
+@media (pointer: coarse) {
+
+  .kv-catalog-icon,
+  .kv-bill-icon,
+  .kv-dashboard-icon-button,
+  .kv-settings-icon-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .kv-catalog-button,
+  .kv-bill-button,
+  .kv-dashboard-primary-button {
+    min-height: 44px;
+  }
+
+}
+
+/* =====================================================
+   15. MOBILE LANDSCAPE
+===================================================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+  .kv-catalog-overlay {
+    padding: 8px;
+  }
+
+  .kv-catalog-modal {
+    max-height: calc(100dvh - 16px);
+  }
+
+  .kv-catalog-modal__body {
+    overflow-y: auto;
+  }
+
+}
+
+/* =====================================================
+   16. ACCESSIBILITY — REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+}
+
+/* =====================================================
+   END OF RESPONSIVE STYLES
+===================================================== */
